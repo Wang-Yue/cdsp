@@ -102,7 +102,8 @@ if(ENABLE_RUST_BACKEND)
         OUTPUT "${RUST_LIB_STATIC}"
         COMMAND ${CMAKE_COMMAND} -E env "RUSTFLAGS=-C target-cpu=native" CARGO_TARGET_DIR=${RUST_TARGET_DIR} ${CARGO_EXECUTABLE} build ${RUST_BUILD_FLAG}
         WORKING_DIRECTORY "${RUST_ENGINE_DIR}"
-        DEPENDS "${RUST_ENGINE_DIR}/Cargo.toml" "${RUST_ENGINE_DIR}/src/lib.rs"
+        DEPENDS "${RUST_ENGINE_DIR}/Cargo.toml" "${RUST_ENGINE_DIR}/Cargo.lock"
+            "${RUST_ENGINE_DIR}/src/lib.rs"
         COMMENT "Building Rust CamillaDSP engine static library with target-cpu=native..."
         VERBATIM
     )
@@ -148,6 +149,13 @@ endif()
 # Source Files & Platform Resources
 # ==============================================================================
 file(GLOB_RECURSE SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp" "${CMAKE_CURRENT_SOURCE_DIR}/*.h" "${CMAKE_CURRENT_SOURCE_DIR}/resources/*.qrc")
+
+if(ENABLE_RUST_BACKEND)
+    list(REMOVE_ITEM SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/engine/CDSPEngine.cpp")
+    list(APPEND SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/engine/RustCDSPEngine.cpp")
+else()
+    list(REMOVE_ITEM SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/engine/RustCDSPEngine.cpp")
+endif()
 
 if(APPLE)
     enable_language(OBJCXX)

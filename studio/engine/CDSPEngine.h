@@ -9,7 +9,13 @@
 #include <string>     // for string
 #include <vector>     // for vector
 
+#if defined(ENABLE_RUST_BACKEND)
+struct CamillaEngine;
+using CDSPEngineHandle = CamillaEngine;
+#else
 typedef struct dsp_engine dsp_engine_t;
+using CDSPEngineHandle = dsp_engine_t;
+#endif
 
 class CDSPEngine {
 public:
@@ -48,7 +54,7 @@ public:
     static void setLogCallback(LogCallback callback);
 
 private:
-    dsp_engine_t* m_engine = nullptr;
+    CDSPEngineHandle* m_engine = nullptr;
 };
 
 #endif // CDSP_ENGINE_H

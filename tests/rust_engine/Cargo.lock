@@ -1284,6 +1284,7 @@ dependencies = [
  "libc",
  "log",
  "parking_lot",
+ "serde",
  "serde_json",
 ]
 
